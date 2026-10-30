@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Eleusinia · Bungie.net</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d1013; color: #f4f5f6; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 32rem; padding: 0 16px; text-align: center; }
+  p { color: #b4b9bf; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Eleusinia</h1>
+  <p id="say">Handing the sign-in back to Eleusinia…</p>
+</main>
+<script>
+  // Bungie.net sends the browser here after the user approves Eleusinia. The app is waiting on this computer, on the
+  // port it put at the start of `state`; this page only passes Bungie's answer on to it and keeps nothing.
+  const q = new URLSearchParams(location.search)
+  const m = /^(\d{4,5})-[0-9a-f]{32}$/.exec(q.get('state') || '')
+  if (m && Number(m[1]) > 1023 && Number(m[1]) < 65536) location.replace(`http://127.0.0.1:${m[1]}/bungie${location.search}`)
+  else document.getElementById('say').textContent = 'This page only works when Eleusinia sends you to bungie.net to link your account. Start again from Settings → Activity in Eleusinia.'
+</script>
+</body>
+</html>
