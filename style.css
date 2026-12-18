@@ -104,10 +104,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .court__name {
   position: relative; max-width: var(--maxw); margin-inline: auto;
   padding: clamp(5rem, 14vh, 9rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
-  font: 600 clamp(3.2rem, 11.5vw, 11rem)/.92 var(--f-serif); letter-spacing: -.01em; color: var(--sumi);
+  font: 800 clamp(3.2rem, 11.5vw, 11rem)/.92 var(--f-serif); letter-spacing: -.01em; color: var(--sumi);
 }
 .court__name span { display: block; }
 .court__name span + span { padding-left: 22%; }
+/* a terracotta tab hung from the top edge, beside the crest */
+.court__git {
+  position: absolute; z-index: 1; top: 0; left: calc(var(--gutter) + 30px + var(--s-4));
+  display: flex; align-items: baseline; gap: var(--s-3); padding: 1.35rem var(--s-5) .75rem;
+  background: linear-gradient(180deg, var(--terra-d), var(--terra) 60%); color: var(--ivory-l);
+  box-shadow: 0 10px 22px -10px rgb(18 16 17 / .5);
+  transition: padding-bottom .3s var(--ease);
+}
+.court__git:hover, .court__git:focus-visible { padding-bottom: 1.2rem; }
+.court__git b { font: 800 1.7rem/1 var(--f-serif); }
+.court__git span { font: 600 .68rem var(--f-sans); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
 .court__member {
   position: absolute; top: 0; bottom: 0; right: 12%; width: clamp(10px, 1.1vw, 18px);
   background: linear-gradient(90deg, var(--terra-d), var(--terra) 40%, var(--vermilion) 55%, var(--terra) 70%);
@@ -425,6 +436,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 26px; background: v
    ========================================================================== */
 .js .court__name span { animation: rise 1.2s var(--ease) both; }
 .js .court__name span + span { animation-delay: .15s; }
+.js .court__git { animation: member .9s var(--ease) .3s both; transform-origin: top; }
 .js .court__member { animation: member 1.4s var(--ease) .3s both; transform-origin: top; }
 .js .bars { --grow: 0; }
 .js .is-in .bars { --grow: 1; }
@@ -524,5 +536,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 26px; background: v
 }
 
 @media (max-width: 360px) {
+  .court__git { padding-inline: var(--s-3); gap: var(--s-2); }
+  .court__git span { letter-spacing: .1em; }
   .spine__links a { padding-inline: 5px; letter-spacing: .08em; }
 }
